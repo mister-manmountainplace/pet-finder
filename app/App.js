@@ -163,7 +163,7 @@ export default function App() {
           <Text style={styles.warningText}>Never send money or share your home address. Ask for evidence, meet in a public place, and contact a trusted adult or shelter.</Text>
         </View>
 
-        <Section number="1" title="Compare photos" caption="This is the main Pet Finder difference: image evidence first, not just a poster feed.">
+        <Section title="Compare photos" caption="This is the main Pet Finder difference: image evidence first, not just a poster feed.">
           <PhotoButton label="Choose missing-pet poster" image={missingPoster} onPress={() => chooseImage(setMissingPoster)} />
           <PhotoButton label="Choose found-animal photo" image={foundAnimal} onPress={() => chooseImage(setFoundAnimal)} />
           <TextInput value={location} onChangeText={setLocation} placeholder="Location (city or safe landmark)" placeholderTextColor="#8190a5" style={styles.input} />
@@ -174,25 +174,25 @@ export default function App() {
           {error ? <Text style={styles.error}>{error}</Text> : null}
         </Section>
 
-        <Section number="2" title="Submit evidence" caption="Give the AI a focused evidence check before contacting anyone.">
+        <Section title="Submit evidence" caption="Give the AI a focused evidence check before contacting anyone.">
           <PhotoButton label="Choose evidence photo" image={evidenceImage} onPress={() => chooseImage(setEvidenceImage)} />
           <SecondaryButton label="Verify evidence with AI" onPress={verifyEvidence} disabled={thinking} />
         </Section>
 
-        <Section number="3" title="Report a found pet" caption="Reports are saved on this phone for now.">
+        <Section title="Report a found pet" caption="Reports are saved on this phone for now.">
           <TextInput value={reportDetails} onChangeText={setReportDetails} placeholder="Describe the animal and visible evidence" placeholderTextColor="#8190a5" style={[styles.input, styles.multiline]} multiline />
           <PrimaryButton label="Save found-pet report" onPress={saveReport} />
           {saved ? <Text style={styles.success}>Saved on this phone. Reports saved: {reportCount}.</Text> : null}
         </Section>
 
-        <Section number="4" title="Scam warnings" caption="A real match still needs safe human verification.">
+        <Section title="Scam warnings" caption="A real match still needs safe human verification.">
           <Text style={styles.bullet}>• Do not pay a fee to receive your pet.</Text>
           <Text style={styles.bullet}>• Do not share passwords, codes, or your home address.</Text>
           <Text style={styles.bullet}>• Ask for a fresh photo or another safe proof of the animal.</Text>
           <Text style={styles.bullet}>• Bring a trusted adult and meet in a public place.</Text>
         </Section>
 
-        <Section number="5" title="Share your poster" caption="Share the selected poster so more people notice it.">
+        <Section title="Share your poster" caption="Share the selected poster so more people notice it.">
           <SecondaryButton label="Share missing-pet poster" onPress={sharePoster} disabled={!missingPoster} />
         </Section>
 
@@ -211,10 +211,10 @@ export default function App() {
   ) : appView;
 }
 
-function Section({ number, title, caption, children }) {
+function Section({ title, caption, children }) {
   return <View style={styles.section}>
     <View style={styles.sectionHeading}>
-      <View style={styles.number}><Text style={styles.numberText}>{number}</Text></View>
+      <View style={styles.featureMark}><Text style={styles.featureMarkText}>FEATURE</Text></View>
       <View style={styles.headingCopy}><Text style={styles.sectionTitle}>{title}</Text><Text style={styles.caption}>{caption}</Text></View>
     </View>
     {children}
@@ -249,8 +249,8 @@ const styles = StyleSheet.create({
   kicker: { color: '#aab8ff', fontSize: 12, fontWeight: '800', letterSpacing: 1.5 }, title: { color: '#fff', fontSize: 38, fontWeight: '900', marginTop: 6 },
   subtitle: { color: '#dbe2f2', fontSize: 16, lineHeight: 23, marginTop: 8, maxWidth: 340 },
   warning: { backgroundColor: '#fff3d7', margin: 16, padding: 16, borderRadius: 18, borderWidth: 1, borderColor: '#f4d28a' }, warningTitle: { color: '#76510b', fontSize: 16, fontWeight: '800', marginBottom: 5 }, warningText: { color: '#76510b', lineHeight: 20 },
-  section: { backgroundColor: '#fff', marginHorizontal: 16, marginBottom: 14, padding: 16, borderRadius: 20, shadowColor: '#18243d', shadowOpacity: 0.05, shadowRadius: 10, elevation: 2 }, sectionHeading: { flexDirection: 'row', marginBottom: 14 },
-  number: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#ece8ff', alignItems: 'center', justifyContent: 'center', marginRight: 10 }, numberText: { color: '#6048d8', fontWeight: '900' }, headingCopy: { flex: 1 }, sectionTitle: { color: '#18243d', fontSize: 21, fontWeight: '800' }, caption: { color: '#647189', fontSize: 13, lineHeight: 18, marginTop: 3 },
+  section: { backgroundColor: '#fff', marginHorizontal: 16, marginBottom: 14, padding: 16, borderRadius: 20, borderLeftWidth: 4, borderLeftColor: '#6c54df', shadowColor: '#18243d', shadowOpacity: 0.05, shadowRadius: 10, elevation: 2 }, sectionHeading: { marginBottom: 14 },
+  featureMark: { alignSelf: 'flex-start', backgroundColor: '#ece8ff', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, marginBottom: 8 }, featureMarkText: { color: '#6048d8', fontSize: 10, fontWeight: '900', letterSpacing: 1.2 }, headingCopy: { flex: 1 }, sectionTitle: { color: '#18243d', fontSize: 21, fontWeight: '800' }, caption: { color: '#647189', fontSize: 13, lineHeight: 18, marginTop: 3 },
   photoButton: { borderWidth: 1, borderColor: '#dbe1ed', borderRadius: 14, minHeight: 68, padding: 10, flexDirection: 'row', alignItems: 'center', marginBottom: 10 }, photoPlaceholder: { width: 46, height: 46, borderRadius: 10, backgroundColor: '#f0edff', alignItems: 'center', justifyContent: 'center' }, plus: { fontSize: 28, color: '#6c54df', fontWeight: '300' }, thumb: { width: 46, height: 46, borderRadius: 10 }, photoLabel: { flex: 1, color: '#26344f', fontWeight: '700', marginLeft: 12 }, chevron: { color: '#6c54df', fontSize: 28, fontWeight: '300' },
   input: { borderWidth: 1, borderColor: '#dbe1ed', borderRadius: 12, paddingHorizontal: 13, paddingVertical: 12, color: '#18243d', marginBottom: 10, backgroundColor: '#fbfcff' }, multiline: { minHeight: 48, textAlignVertical: 'top' },
   primary: { backgroundColor: '#6c54df', paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginTop: 2 }, primaryText: { color: '#fff', fontSize: 15, fontWeight: '800' }, secondary: { borderWidth: 1, borderColor: '#6c54df', paddingVertical: 13, borderRadius: 12, alignItems: 'center', marginTop: 2 }, secondaryText: { color: '#6048d8', fontSize: 15, fontWeight: '800' }, disabled: { opacity: 0.45 }, loader: { marginTop: 12 },
