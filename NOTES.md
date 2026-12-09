@@ -25,6 +25,8 @@ OpenAI model: gpt-5.6-luna
 - To deploy, import this GitHub repository into Vercel with the repository root as the Root Directory. Vercel will use `vercel.json` to run `cd app && npx expo export -p web`, serve `app/dist`, and rewrite routes to `index.html`.
 - Add `KEYGEN_URL` and `KEYGEN_TOKEN` in Vercel Project Settings → Environment Variables for Production (and Preview/Development if those environments are used). No other Vercel setting or secret is required.
 - Deploy with Vercel, or run `vercel --prod` from the project root after linking the project.
+- Production site: https://pet-finder-mister-manmountainplace.vercel.app
+- Vercel gets `KEYGEN_URL` and `KEYGEN_TOKEN` from its environment variables; neither value is stored in this repository.
 
 If the phone cannot reach the computer over Wi-Fi, use the installed tunnel:
 `cd app && PATH="../.tools/node-v26.13.1-darwin-arm64/bin:$PATH" npx expo start --tunnel ngrok`
