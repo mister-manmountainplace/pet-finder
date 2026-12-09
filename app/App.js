@@ -16,11 +16,13 @@ import {
   Text,
   TextInput,
   View,
+  Platform,
 } from 'react-native';
 
 const REPORTS_KEY = 'pet-finder.reports';
 
 function helperUrl() {
+  if (process.env.EXPO_PUBLIC_HELPER_URL) return process.env.EXPO_PUBLIC_HELPER_URL.replace(/\/$/, '');
   const hostUri = Constants.expoConfig?.hostUri || Constants.manifest?.hostUri;
   const host = hostUri?.replace(/^[a-z]+:\/\//, '').split(':')[0];
   return host ? `http://${host}:8787` : null;
@@ -43,7 +45,7 @@ export default function App() {
   const [thinking, setThinking] = useState(false);
   const [saved, setSaved] = useState(false);
   const [reportCount, setReportCount] = useState(0);
-  const networkHelperUrl = useMemo(helperUrl, []);
+  const networkHelperUrl = useMemo(() => Platform.OS === 'web' ? '/api' : helperUrl(), []);
 
   useEffect(() => {
     AsyncStorage.getItem(REPORTS_KEY).then((value) => {
@@ -146,7 +148,7 @@ export default function App() {
     await Share.share({ message: `Pet Finder missing pet poster. Last seen near ${location || 'an unknown location'}.` });
   }
 
-  return (
+  const appView = (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="light" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -201,6 +203,12 @@ export default function App() {
       </ScrollView>
     </SafeAreaView>
   );
+
+  return Platform.OS === 'web' ? (
+    <View style={styles.webPage}>
+      <View style={styles.phoneFrame}>{appView}</View>
+    </View>
+  ) : appView;
 }
 
 function Section({ number, title, caption, children }) {
@@ -235,6 +243,8 @@ function AnswerCard({ answer }) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#f5f7fb' }, content: { paddingBottom: 32 },
+  webPage: { flex: 1, minHeight: '100vh', backgroundColor: '#e9edf3', alignItems: 'center' },
+  phoneFrame: { width: '100%', maxWidth: 400, height: '100vh', overflow: 'hidden', backgroundColor: '#f5f7fb' },
   hero: { backgroundColor: '#18243d', paddingHorizontal: 22, paddingTop: 36, paddingBottom: 28 },
   kicker: { color: '#aab8ff', fontSize: 12, fontWeight: '800', letterSpacing: 1.5 }, title: { color: '#fff', fontSize: 38, fontWeight: '900', marginTop: 6 },
   subtitle: { color: '#dbe2f2', fontSize: 16, lineHeight: 23, marginTop: 8, maxWidth: 340 },

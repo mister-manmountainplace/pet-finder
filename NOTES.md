@@ -18,6 +18,19 @@ OpenAI model: gpt-5.6-luna
 3. In another terminal, start Expo: `cd app && PATH="../.tools/node-v26.13.1-darwin-arm64/bin:$PATH" npx expo start --lan`
 4. Scan the Expo QR code in Expo Go while the phone and computer use the same Wi-Fi.
 
+### Web and Vercel
+- The web build uses the same Expo SDK 58 app and keeps the phone layout inside a centered frame that is at most 400px wide.
+- On the web, AI requests go to `api/ai.js`. In Expo Go, requests continue to go to the local `server/aiHelper.js` helper.
+- The server reads `KEYGEN_URL` and `KEYGEN_TOKEN` from environment variables, then calls `getKey()` on the server. The token and AI key are never bundled into the app.
+- To deploy, import this GitHub repository into Vercel with the repository root as the Root Directory. Vercel will use `vercel.json` to run `cd app && npx expo export -p web`, serve `app/dist`, and rewrite routes to `index.html`.
+- Add `KEYGEN_URL` and `KEYGEN_TOKEN` in Vercel Project Settings → Environment Variables for Production (and Preview/Development if those environments are used). No other Vercel setting or secret is required.
+- Deploy with Vercel, or run `vercel --prod` from the project root after linking the project.
+
+If the phone cannot reach the computer over Wi-Fi, use the installed tunnel:
+`cd app && PATH="../.tools/node-v26.13.1-darwin-arm64/bin:$PATH" npx expo start --tunnel ngrok`
+
+The current tunnel is `exp://tpr8hls-anonymous-8082.exp.direct`. The saved QR image is `PET_FINDER_QR.png`.
+
 ### Maybe Later
 - The user can receive automated alerts about found pets.
 - The user can view a gallery of found animals in their area.
